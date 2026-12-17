@@ -57,8 +57,8 @@ function GrainButtons({ value, onChange, disabled }: {
 
 export function PartsTable() {
   const { parts, stockPanels, settings, addPart, updatePart, removePart } = useProjectStore()
-  const materials = stockPanels.map(s => s.label).filter(Boolean)
-  const firstMaterial = materials[0] ?? ''
+  const materials = stockPanels.map((s, i) => ({ id: s.id, label: s.label.trim() || `Plaat ${i + 1}` }))
+  const firstMaterial = materials[0]?.id ?? ''
   const [focusId, setFocusId] = useState<string | null>(null)
 
   useEffect(() => {
@@ -76,7 +76,7 @@ export function PartsTable() {
   }
 
   function handleMaterialChange(partId: string, newMaterial: string) {
-    const stock = stockPanels.find(s => s.label === newMaterial)
+    const stock = stockPanels.find(s => s.id === newMaterial)
     const patch: Partial<Part> = { material: newMaterial }
     if (stock) patch.grainDirection = stock.grainDirection === 'geen' ? 'geen' : stock.grainDirection
     updatePart(partId, patch)
@@ -86,7 +86,7 @@ export function PartsTable() {
     if (!checked) {
       updatePart(part.id, { grainDirection: 'geen' })
     } else {
-      const stock = stockPanels.find(s => s.label === part.material)
+      const stock = stockPanels.find(s => s.id === part.material)
       const dir: GrainDirection = stock && stock.grainDirection !== 'geen' ? stock.grainDirection : 'verticaal'
       updatePart(part.id, { grainDirection: dir })
     }
@@ -132,7 +132,7 @@ export function PartsTable() {
           <tbody>
             {parts.map(p => {
               const grainActive = p.grainDirection !== 'geen'
-              const stock = stockPanels.find(s => s.label === p.material)
+              const stock = stockPanels.find(s => s.id === p.material)
               const stockHasNoGrain = stock?.grainDirection === 'geen'
               return (
                 <tr key={p.id} className="border-b" style={{ borderColor: 'var(--line-faint)' }}>
@@ -167,7 +167,7 @@ export function PartsTable() {
                       value={p.material} onChange={e => handleMaterialChange(p.id, e.target.value)}>
                       {materials.length === 0
                         ? <option value="">— voeg eerst platen toe —</option>
-                        : materials.map(m => <option key={m} value={m}>{m}</option>)}
+                        : materials.map(m => <option key={m.id} value={m.id}>{m.label}</option>)}
                     </select>
                   </td>
                   <td className="py-1.5 pr-2">
@@ -197,7 +197,7 @@ export function PartsTable() {
       <div className="sm:hidden space-y-2">
         {parts.map(p => {
           const grainActive = p.grainDirection !== 'geen'
-          const stock = stockPanels.find(s => s.label === p.material)
+          const stock = stockPanels.find(s => s.id === p.material)
           const stockHasNoGrain = stock?.grainDirection === 'geen'
           return (
             <div key={p.id} className="border rounded-xl p-3 space-y-2" style={{ borderColor: 'var(--line)' }}>
@@ -237,7 +237,7 @@ export function PartsTable() {
                 value={p.material} onChange={e => handleMaterialChange(p.id, e.target.value)}>
                 {materials.length === 0
                   ? <option value="">— voeg eerst platen toe —</option>
-                  : materials.map(m => <option key={m} value={m}>{m}</option>)}
+                  : materials.map(m => <option key={m.id} value={m.id}>{m.label}</option>)}
               </select>
               <div className="flex items-center gap-2">
                 <input type="checkbox" checked={grainActive} disabled={stockHasNoGrain}

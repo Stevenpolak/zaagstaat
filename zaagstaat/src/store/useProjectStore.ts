@@ -60,6 +60,21 @@ interface ProjectStore extends Project {
   flushSave: () => void
 }
 
+/**
+ * Older projects linked parts to stock by label text; parts now store the
+ * StockPanel.id. Convert label references on load (exact match first, then
+ * whitespace-insensitive) so saved projects keep working.
+ */
+export function migratePartMaterials(parts: Part[], stockPanels: StockPanel[]): Part[] {
+  const ids = new Set(stockPanels.map(s => s.id))
+  return parts.map(p => {
+    if (ids.has(p.material)) return p
+    const stock = stockPanels.find(s => s.label === p.material) ??
+      stockPanels.find(s => s.label.trim() === p.material.trim())
+    return stock ? { ...p, material: stock.id } : p
+  })
+}
+
 let _saveTimer: ReturnType<typeof setTimeout> | null = null
 let _saveController: AbortController | null = null
 let _saveGeneration = 0
@@ -122,7 +137,8 @@ export const useProjectStore = create<ProjectStore>((set, get) => {
       const activeResultIndex = allResults && allResults.length > 1
         ? Math.min(data.activeResultIndex ?? 0, allResults.length - 1)
         : 0
-      set({ ...data, allResults, activeResultIndex, saveStatus: 'idle', saveError: null })
+      const parts = migratePartMaterials(data.parts, data.stockPanels)
+      set({ ...data, parts, allResults, activeResultIndex, saveStatus: 'idle', saveError: null })
     },
 
     updateProjectName(name) {
@@ -136,16 +152,8 @@ export const useProjectStore = create<ProjectStore>((set, get) => {
     },
     updateStock(id, patch) {
       set(s => {
-        const oldStock = s.stockPanels.find(p => p.id === id)
         const updated = s.stockPanels.map(p => p.id === id ? { ...p, ...patch } : p)
         let updatedParts = s.parts
-
-        // Cascade label change → update material references in all parts
-        if ('label' in patch && oldStock && patch.label !== oldStock.label) {
-          updatedParts = updatedParts.map(p =>
-            p.material === oldStock.label ? { ...p, material: patch.label! } : p
-          )
-        }
 
         // Cascade grain direction change → update grain in all parts using this material
         if ('grainDirection' in patch) {
@@ -153,7 +161,7 @@ export const useProjectStore = create<ProjectStore>((set, get) => {
           if (stock) {
             const newGrain = stock.grainDirection
             updatedParts = updatedParts.map(p =>
-              p.material === stock.label
+              p.material === stock.id
                 ? { ...p, grainDirection: newGrain === 'geen' ? 'geen' : newGrain }
                 : p
             )

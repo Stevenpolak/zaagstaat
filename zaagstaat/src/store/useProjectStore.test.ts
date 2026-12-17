@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { useProjectStore } from './useProjectStore'
+import { migratePartMaterials, useProjectStore } from './useProjectStore'
+import type { Part, StockPanel } from '../lib/types'
 
 afterEach(() => {
   vi.useRealTimers()
@@ -88,5 +89,31 @@ describe('loading saved results', () => {
 
     expect(useProjectStore.getState().allResults).toHaveLength(2)
     expect(useProjectStore.getState().activeResultIndex).toBe(1)
+  })
+})
+
+describe('part ↔ stock linking', () => {
+  const stock = (id: string, label: string): StockPanel =>
+    ({ id, label, width: 2440, height: 1220, grainDirection: 'verticaal' })
+  const part = (material: string): Part =>
+    ({ id: 'p1', label: '', width: 400, height: 300, qty: 1, material, grainDirection: 'verticaal' })
+
+  it('migrates legacy label references to stock ids', () => {
+    const stocks = [stock('s1', 'MDF'), stock('s2', 'Multiplex 18mm ')]
+    expect(migratePartMaterials([part('MDF')], stocks)[0].material).toBe('s1')
+    expect(migratePartMaterials([part('Multiplex 18mm ')], stocks)[0].material).toBe('s2')
+    expect(migratePartMaterials([part('Multiplex 18mm')], stocks)[0].material).toBe('s2')
+    expect(migratePartMaterials([part('s1')], stocks)[0].material).toBe('s1')
+    expect(migratePartMaterials([part('Onbekend')], stocks)[0].material).toBe('Onbekend')
+  })
+
+  it('keeps the link when the stock label is renamed', () => {
+    vi.useFakeTimers()
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('{}')))
+    const { addStock, addPart, updateStock } = useProjectStore.getState()
+    addStock(stock('s1', 'MDF'))
+    addPart(part('s1'))
+    updateStock('s1', { label: 'MDF 18mm ' })
+    expect(useProjectStore.getState().parts[0].material).toBe('s1')
   })
 })

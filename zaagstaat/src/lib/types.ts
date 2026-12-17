@@ -14,7 +14,7 @@ export interface Part {
   width: number   // mm netto
   height: number  // mm netto
   qty: number
-  material: string // matches StockPanel.label
+  material: string // StockPanel.id of the sheet this part is cut from
   grainDirection: GrainDirection
 }
 

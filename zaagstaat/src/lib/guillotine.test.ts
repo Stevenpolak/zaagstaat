@@ -19,7 +19,7 @@ const part = (overrides: Partial<Part> = {}): Part => ({
   width: 400,
   height: 300,
   qty: 1,
-  material: 'Plaat',
+  material: 's1',
   grainDirection: 'verticaal',
   ...overrides,
 })
@@ -66,9 +66,9 @@ describe('basic placement', () => {
 // ── Material matching ─────────────────────────────────────────────────────────
 
 describe('material matching', () => {
-  it('only places parts on sheets with the matching label', () => {
+  it('only places parts on sheets with the matching stock id', () => {
     const result = optimize(
-      [part({ material: 'MDF' })],
+      [part({ material: 'other' })],
       [sheet({ label: 'Plaat' })],
       settings(),
     )
@@ -79,8 +79,8 @@ describe('material matching', () => {
   it('places parts on the correct sheet when multiple stock types exist', () => {
     const result = optimize(
       [
-        part({ id: 'a', material: 'Berkenplex' }),
-        part({ id: 'b', material: 'MDF' }),
+        part({ id: 'a', material: 's1' }),
+        part({ id: 'b', material: 's2' }),
       ],
       [
         sheet({ id: 's1', label: 'Berkenplex' }),
@@ -92,6 +92,16 @@ describe('material matching', () => {
     const placedB = result.placements.find(p => p.partId === 'b')
     expect(placedA?.stockPanelId).toBe('s1')
     expect(placedB?.stockPanelId).toBe('s2')
+  })
+
+  it('places parts when the stock label has surrounding whitespace (issue #1)', () => {
+    const result = optimize(
+      [part({ qty: 2 })],
+      [sheet({ label: 'Multiplex 18mm ' })],
+      settings(),
+    )
+    expect(result.placements).toHaveLength(2)
+    expect(result.unplacedPartIds).toHaveLength(0)
   })
 })
 
