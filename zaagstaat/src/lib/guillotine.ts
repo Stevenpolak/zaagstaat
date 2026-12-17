@@ -221,7 +221,7 @@ function runOptimize(
   }
 
   for (const [material, items] of Object.entries(byMaterial)) {
-    const stock = stockPanels.find(s => s.label === material)
+    const stock = stockPanels.find(s => s.id === material)
     if (!stock) {
       for (const e of items) unplacedPartIds.push(e.part.id)
       continue
@@ -297,7 +297,7 @@ function runOptimize(
       remaining = nextRemaining
     }
 
-    sheetsPerStock[material] = sheetNum
+    sheetsPerStock[stock.label] = sheetNum
   }
 
   const wasteArea  = totalArea - usedArea
