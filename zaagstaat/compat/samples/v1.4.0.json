@@ -1,0 +1,344 @@
+{
+  "sessionCode": "ACDE6",
+  "expiresAt": "2027-03-24T06:42:15.601Z",
+  "projectName": "Voorbeeldkast 1.4.0",
+  "stockPanels": [
+    {
+      "id": "plaat-1",
+      "label": "Berkenplex 18 mm",
+      "width": 2440,
+      "height": 1220,
+      "grainDirection": "verticaal"
+    },
+    {
+      "id": "plaat-2",
+      "label": "MDF 12 mm",
+      "width": 2440,
+      "height": 1220,
+      "grainDirection": "geen"
+    }
+  ],
+  "parts": [
+    {
+      "id": "deel-1",
+      "label": "Zijkant",
+      "width": 400,
+      "height": 800,
+      "qty": 2,
+      "material": "Berkenplex 18 mm",
+      "grainDirection": "verticaal"
+    },
+    {
+      "id": "deel-2",
+      "label": "Legplank",
+      "width": 562.5,
+      "height": 380,
+      "qty": 4,
+      "material": "Berkenplex 18 mm",
+      "grainDirection": "horizontaal"
+    },
+    {
+      "id": "deel-3",
+      "label": "Boven en onder",
+      "width": 600,
+      "height": 400,
+      "qty": 2,
+      "material": "Berkenplex 18 mm",
+      "grainDirection": "verticaal"
+    },
+    {
+      "id": "deel-4",
+      "label": "Achterwand",
+      "width": 600,
+      "height": 800,
+      "qty": 1,
+      "material": "MDF 12 mm",
+      "grainDirection": "geen"
+    },
+    {
+      "id": "deel-5",
+      "label": "Ladebodem",
+      "width": 500,
+      "height": 350,
+      "qty": 3,
+      "material": "MDF 12 mm",
+      "grainDirection": "geen"
+    }
+  ],
+  "settings": {
+    "kerf": 3.2,
+    "schoonzagen": true,
+    "schoonzagenMaat": 10,
+    "brutomaten": true,
+    "overmaat": 4,
+    "optimizationGoal": "minimize-waste"
+  },
+  "lastResult": {
+    "placements": [
+      {
+        "partId": "deel-1",
+        "sheetIndex": 0,
+        "stockPanelId": "plaat-1",
+        "x": 10,
+        "y": 10,
+        "width": 408,
+        "height": 808,
+        "rotated": false
+      },
+      {
+        "partId": "deel-1",
+        "sheetIndex": 0,
+        "stockPanelId": "plaat-1",
+        "x": 421.2,
+        "y": 10,
+        "width": 408,
+        "height": 808,
+        "rotated": false
+      },
+      {
+        "partId": "deel-3",
+        "sheetIndex": 0,
+        "stockPanelId": "plaat-1",
+        "x": 832.4,
+        "y": 10,
+        "width": 608,
+        "height": 408,
+        "rotated": false
+      },
+      {
+        "partId": "deel-3",
+        "sheetIndex": 0,
+        "stockPanelId": "plaat-1",
+        "x": 1443.6,
+        "y": 10,
+        "width": 608,
+        "height": 408,
+        "rotated": false
+      },
+      {
+        "partId": "deel-2",
+        "sheetIndex": 1,
+        "stockPanelId": "plaat-1",
+        "x": 10,
+        "y": 10,
+        "width": 388,
+        "height": 570.5,
+        "rotated": true
+      },
+      {
+        "partId": "deel-2",
+        "sheetIndex": 1,
+        "stockPanelId": "plaat-1",
+        "x": 401.2,
+        "y": 10,
+        "width": 388,
+        "height": 570.5,
+        "rotated": true
+      },
+      {
+        "partId": "deel-2",
+        "sheetIndex": 1,
+        "stockPanelId": "plaat-1",
+        "x": 792.4,
+        "y": 10,
+        "width": 388,
+        "height": 570.5,
+        "rotated": true
+      },
+      {
+        "partId": "deel-2",
+        "sheetIndex": 1,
+        "stockPanelId": "plaat-1",
+        "x": 1183.6,
+        "y": 10,
+        "width": 388,
+        "height": 570.5,
+        "rotated": true
+      },
+      {
+        "partId": "deel-4",
+        "sheetIndex": 2,
+        "stockPanelId": "plaat-2",
+        "x": 10,
+        "y": 10,
+        "width": 608,
+        "height": 808,
+        "rotated": false
+      },
+      {
+        "partId": "deel-5",
+        "sheetIndex": 2,
+        "stockPanelId": "plaat-2",
+        "x": 10,
+        "y": 821.2,
+        "width": 508,
+        "height": 358,
+        "rotated": false
+      },
+      {
+        "partId": "deel-5",
+        "sheetIndex": 2,
+        "stockPanelId": "plaat-2",
+        "x": 521.2,
+        "y": 821.2,
+        "width": 508,
+        "height": 358,
+        "rotated": false
+      },
+      {
+        "partId": "deel-5",
+        "sheetIndex": 2,
+        "stockPanelId": "plaat-2",
+        "x": 1032.4,
+        "y": 821.2,
+        "width": 508,
+        "height": 358,
+        "rotated": false
+      }
+    ],
+    "sheetsUsed": [
+      {
+        "stockPanelId": "plaat-1",
+        "sheetNumber": 1
+      },
+      {
+        "stockPanelId": "plaat-1",
+        "sheetNumber": 2
+      },
+      {
+        "stockPanelId": "plaat-2",
+        "sheetNumber": 1
+      }
+    ],
+    "sheetsUsedPerStock": {
+      "Berkenplex 18 mm": 2,
+      "MDF 12 mm": 1
+    },
+    "totalArea": 8712000,
+    "usedArea": 3077728,
+    "wasteArea": 5634272,
+    "wastePercent": 65,
+    "unplacedPartIds": [],
+    "cutLines": [
+      {
+        "sheetIndex": 0,
+        "orientation": "vertical",
+        "position": 421.2,
+        "from": 10,
+        "to": 821.2
+      },
+      {
+        "sheetIndex": 0,
+        "orientation": "horizontal",
+        "position": 821.2,
+        "from": 10,
+        "to": 2430
+      },
+      {
+        "sheetIndex": 0,
+        "orientation": "vertical",
+        "position": 832.4,
+        "from": 10,
+        "to": 821.2
+      },
+      {
+        "sheetIndex": 0,
+        "orientation": "vertical",
+        "position": 1443.6,
+        "from": 10,
+        "to": 421.2
+      },
+      {
+        "sheetIndex": 0,
+        "orientation": "horizontal",
+        "position": 421.2,
+        "from": 832.4,
+        "to": 2430
+      },
+      {
+        "sheetIndex": 0,
+        "orientation": "vertical",
+        "position": 2054.8,
+        "from": 10,
+        "to": 421.2
+      },
+      {
+        "sheetIndex": 1,
+        "orientation": "vertical",
+        "position": 401.2,
+        "from": 10,
+        "to": 583.7
+      },
+      {
+        "sheetIndex": 1,
+        "orientation": "horizontal",
+        "position": 583.7,
+        "from": 10,
+        "to": 2430
+      },
+      {
+        "sheetIndex": 1,
+        "orientation": "vertical",
+        "position": 792.4,
+        "from": 10,
+        "to": 583.7
+      },
+      {
+        "sheetIndex": 1,
+        "orientation": "vertical",
+        "position": 1183.6,
+        "from": 10,
+        "to": 583.7
+      },
+      {
+        "sheetIndex": 1,
+        "orientation": "vertical",
+        "position": 1574.8,
+        "from": 10,
+        "to": 583.7
+      },
+      {
+        "sheetIndex": 2,
+        "orientation": "vertical",
+        "position": 621.2,
+        "from": 10,
+        "to": 821.2
+      },
+      {
+        "sheetIndex": 2,
+        "orientation": "horizontal",
+        "position": 821.2,
+        "from": 10,
+        "to": 2430
+      },
+      {
+        "sheetIndex": 2,
+        "orientation": "vertical",
+        "position": 521.2,
+        "from": 821.2,
+        "to": 1182.4
+      },
+      {
+        "sheetIndex": 2,
+        "orientation": "horizontal",
+        "position": 1182.4,
+        "from": 10,
+        "to": 2430
+      },
+      {
+        "sheetIndex": 2,
+        "orientation": "vertical",
+        "position": 1032.4,
+        "from": 821.2,
+        "to": 1182.4
+      },
+      {
+        "sheetIndex": 2,
+        "orientation": "vertical",
+        "position": 1543.6,
+        "from": 821.2,
+        "to": 1182.4
+      }
+    ]
+  }
+}

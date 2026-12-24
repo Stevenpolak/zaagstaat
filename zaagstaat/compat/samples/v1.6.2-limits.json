@@ -1,0 +1,45 @@
+{
+  "sessionCode": "ACDF7",
+  "expiresAt": "2026-11-25T12:00:02.000Z",
+  "projectName": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+  "stockPanels": [
+    {
+      "id": "plaat-1",
+      "label": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+      "width": 100000,
+      "height": 100000,
+      "grainDirection": "geen"
+    }
+  ],
+  "parts": [
+    {
+      "id": "deel-1",
+      "label": "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+      "width": 100000,
+      "height": 0.5,
+      "qty": 1000,
+      "material": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+      "grainDirection": "geen"
+    },
+    {
+      "id": "deel-2",
+      "label": "Nul stuks",
+      "width": 0,
+      "height": 0,
+      "qty": 0,
+      "material": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+      "grainDirection": "geen"
+    }
+  ],
+  "settings": {
+    "kerf": 100,
+    "schoonzagen": false,
+    "schoonzagenMaat": 1000,
+    "brutomaten": false,
+    "overmaat": 1000,
+    "optimizationGoal": "minimize-sheets"
+  },
+  "lastResult": null,
+  "allResults": null,
+  "activeResultIndex": 0
+}

@@ -1,0 +1,52 @@
+{
+  "sessionCode": "ACDF6",
+  "expiresAt": "2026-11-25T12:00:02.000Z",
+  "projectName": "Voorbeeldkast 1.6.2-unfinished",
+  "stockPanels": [
+    {
+      "id": "plaat-1",
+      "label": "Berkenplex 18 mm",
+      "width": 2440,
+      "height": 1220,
+      "grainDirection": "verticaal"
+    },
+    {
+      "id": "plaat-2",
+      "label": "",
+      "width": 0,
+      "height": 0,
+      "grainDirection": "verticaal"
+    }
+  ],
+  "parts": [
+    {
+      "id": "deel-1",
+      "label": "Zijkant",
+      "width": 400,
+      "height": 800,
+      "qty": 2,
+      "material": "Berkenplex 18 mm",
+      "grainDirection": "verticaal"
+    },
+    {
+      "id": "deel-2",
+      "label": "",
+      "width": 0,
+      "height": 0,
+      "qty": 1,
+      "material": "",
+      "grainDirection": "verticaal"
+    }
+  ],
+  "settings": {
+    "kerf": 4,
+    "schoonzagen": true,
+    "schoonzagenMaat": 5,
+    "brutomaten": true,
+    "overmaat": 5,
+    "optimizationGoal": "minimize-waste"
+  },
+  "lastResult": null,
+  "allResults": null,
+  "activeResultIndex": 0
+}
